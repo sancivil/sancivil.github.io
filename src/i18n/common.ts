@@ -59,10 +59,8 @@ const en = {
   },
   footer: {
     eyebrow: 'Exclusive Peimar agent in Iraq',
-    claim: (year: number | null) =>
-      year === null
-        ? 'Solar systems designed and installed from Sulaymaniyah.'
-        : `Solar systems designed and installed from Sulaymaniyah since ${year}.`,
+    /** Counted from the founding year: the owner dates the work from 2017, not from the first projects (2018). */
+    claim: (year: number) => `Solar systems designed and installed from Sulaymaniyah since ${year}.`,
     openDesigner: 'Open the Designer',
     products: 'Products',
     company: 'Company',
@@ -134,10 +132,7 @@ const ar: CommonStrings = {
   },
   footer: {
     eyebrow: 'الوكيل الحصري لـ\u00a0Peimar في العراق',
-    claim: (year: number | null) =>
-      year === null
-        ? 'نصمّم منظومات الطاقة الشمسية ونركّبها من السليمانية.'
-        : `منذ عام ${year} ونحن نصمّم منظومات الطاقة الشمسية ونركّبها من السليمانية.`,
+    claim: (year: number) => `منذ عام ${year} ونحن نصمّم منظومات الطاقة الشمسية ونركّبها من السليمانية.`,
     openDesigner: 'افتح أداة التصميم',
     products: 'المنتجات',
     company: 'الشركة',
@@ -216,10 +211,7 @@ const ckb: CommonStrings = {
   },
   footer: {
     eyebrow: 'بریکاری تایبەتی Peimar لە عێراق',
-    claim: (year: number | null) =>
-      year === null
-        ? 'لە سلێمانی سیستەمی وزەی خۆر دیزاین دەکەین و دایدەمەزرێنین.'
-        : `لە ساڵی ${year}ەوە لە سلێمانی سیستەمی وزەی خۆر دیزاین دەکەین و دایدەمەزرێنین.`,
+    claim: (year: number) => `لە ساڵی ${year}ەوە لە سلێمانی سیستەمی وزەی خۆر دیزاین دەکەین و دایدەمەزرێنین.`,
     openDesigner: 'دیزاینەر بکەرەوە',
     products: 'بەرهەمەکان',
     company: 'کۆمپانیا',

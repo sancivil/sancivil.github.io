@@ -172,6 +172,12 @@ const rays = Array.from({ length: 8 }, (_, i) => {
 const pct = (v: number, of: number) => `${r2((v / of) * 100)}%`;
 const wide = layouts[0];
 const tall = layouts[1];
+/** The grid relay: the middle of the grid link's first segment. At night a "Stand by" tag takes its place. */
+const switchAt = (L: Layout): P => [(L.links.grid[0][0] + L.links.grid[1][0]) / 2, L.links.grid[0][1]];
+const sw = switchAt(wide);
+/* Phones: the relay's segment is too short for a tag, so it sits beside the grid line's vertical run. */
+const st: P = [tall.links.grid[1][0] + 8, (tall.links.grid[1][1] + tall.links.grid[2][1]) / 2];
+const standbyStyle = `--x:${pct(sw[0], wide.w)};--y:${pct(sw[1], wide.h)};--xt:${pct(st[0], tall.w)};--yt:${pct(st[1], tall.h)}`;
 ---
 
 <section class="ef theme-paper section" aria-labelledby="ef-title" data-ef>
@@ -223,13 +229,7 @@ const tall = layouts[1];
               </defs>
 
               {linkKeys.map((k) => <path class="ef__trace" d={trace(L.links[k])} />)}
-              <rect
-                class="ef__gap"
-                x={(L.links.grid[0][0] + L.links.grid[1][0]) / 2 - 13}
-                y={L.links.grid[0][1] - 6}
-                width="26"
-                height="12"
-              />
+              <rect class="ef__gap" x={switchAt(L)[0] - 13} y={switchAt(L)[1] - 6} width="26" height="12" />
               {linkKeys.map((k) => <path class:list={['ef__flow ef__v ef__anim', `ef__flow--${k}`]} d={trace(L.links[k])} style={flowStyle(k)} />)}
               {
                 linkKeys.map((k) => {
@@ -241,10 +241,7 @@ const tall = layouts[1];
                   );
                 })
               }
-              <g
-                class="ef__switch"
-                transform={`translate(${(L.links.grid[0][0] + L.links.grid[1][0]) / 2} ${L.links.grid[0][1]})`}
-              >
+              <g class="ef__switch" transform={`translate(${switchAt(L).join(' ')})`}>
                 <g class="ef__v" style={onIn('sun', 'night')}>
                   <line class="ef__lever" x1="-9" y1="0" x2="9" y2="0" />
                 </g>
@@ -268,9 +265,14 @@ const tall = layouts[1];
                       {k === 'inverter' && (
                         <g class="ef__icon ef__icon--on">
                           <rect x="-44" y="-56" width="88" height="112" rx="6" />
-                          <g class="ef__v" style={onIn('outage')}>
-                            <rect class="ef__screen" x="-26" y="-40" width="52" height="16" rx="2" />
-                          </g>
+                          <image
+                            class="ef__brand"
+                            href="/brand/faraday-logo-light-1200.png"
+                            x="-32"
+                            y="-40.3"
+                            width="64"
+                            height="16.59"
+                          />
                           <path d="M-22 6q5.5 -11 11 0t11 0t11 0t11 0" />
                           <path d="M-22 28H22" />
                           <path class="ef__dc" d="M-22 36H22" />
@@ -347,6 +349,7 @@ const tall = layouts[1];
               );
             })
           }
+          <span class="ef__standby" style={standbyStyle}>{t.standby}</span>
         </div>
       </div>
 
@@ -617,6 +620,12 @@ const tall = layouts[1];
     rotate: var(--r);
   }
 
+  .ef__switch {
+    transition: opacity var(--dur-2) var(--ease);
+  }
+  .ef:has(#ef-night:checked) .ef__switch {
+    opacity: 0;
+  }
   .ef__switch circle {
     fill: var(--paper);
   }
@@ -650,11 +659,11 @@ const tall = layouts[1];
   .ef__icon :is(path, rect, circle, line) {
     vector-effect: non-scaling-stroke;
   }
-  .ef__screen {
-    fill: var(--sun);
-    stroke: none;
-    opacity: calc(0.08 + 0.92 * var(--on));
-    transition: opacity 400ms var(--ease);
+  /* The stage is mirrored in Arabic and Kurdish: the logo is turned back so it never reads backwards. */
+  :global([dir='rtl']) .ef__brand {
+    transform: scaleX(-1);
+    transform-box: fill-box;
+    transform-origin: center;
   }
   .ef__dc {
     stroke-dasharray: 5 4;
@@ -764,7 +773,32 @@ const tall = layouts[1];
   .ef__status--alert {
     color: var(--sun);
   }
-  :global([dir='rtl']) .ef__status {
+  /* At night the grid waits on standby: a tag on the wire takes the relay's place. */
+  .ef__standby {
+    position: absolute;
+    inset-inline-start: var(--x);
+    inset-block-start: var(--y);
+    translate: calc(-50% * var(--flip-x)) -50%;
+    padding: 2px 7px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 2px;
+    background: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--paper);
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease);
+  }
+  .ef:has(#ef-night:checked) .ef__standby {
+    opacity: 1;
+  }
+  :global([dir='rtl']) .ef__status,
+  :global([dir='rtl']) .ef__standby {
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     letter-spacing: 0;
@@ -890,10 +924,17 @@ const tall = layouts[1];
     .ef__name {
       font-size: 0.8125rem;
     }
-    .ef__status {
+    .ef__standby {
+      inset-inline-start: var(--xt);
+      inset-block-start: var(--yt);
+      translate: 0 -50%;
+    }
+    .ef__status,
+    .ef__standby {
       font-size: 0.625rem;
     }
-    :global([dir='rtl']) .ef__status {
+    :global([dir='rtl']) .ef__status,
+    :global([dir='rtl']) .ef__standby {
       font-size: 0.75rem;
     }
     .ef__bar {

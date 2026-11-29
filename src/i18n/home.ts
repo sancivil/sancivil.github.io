@@ -89,6 +89,7 @@ const en = {
       night: 'The battery runs the home, and the grid supplies the rest when it is available.',
     },
     nodes: { pv: 'Solar panels', inverter: 'Hybrid inverter', battery: 'Battery', home: 'Home', grid: 'Grid' },
+    standby: 'Stand by',
     status: {
       producing: 'Producing',
       dark: 'No sun',
@@ -256,6 +257,7 @@ const ar: HomeStrings = {
       night: 'البطارية تشغّل البيت، والكهرباء الوطنية تكمّل الباقي حين تتوفّر.',
     },
     nodes: { pv: 'الألواح الشمسية', inverter: 'الإنفرتر الهجين', battery: 'البطارية', home: 'البيت', grid: 'الكهرباء الوطنية' },
+    standby: 'وضع الاستعداد',
     status: {
       producing: 'تنتج الكهرباء',
       dark: 'بلا شمس',
@@ -421,6 +423,7 @@ const ckb: HomeStrings = {
       night: 'پاترییەکە کارەبای ماڵەکە دابین دەکات، و ئەگەر کارەبای نیشتمانی هەبێت کەمییەکەی پڕ دەکاتەوە.',
     },
     nodes: { pv: 'پانێڵە خۆرییەکان', inverter: 'ئینڤێرتەری هایبرید', battery: 'پاتری', home: 'ماڵ', grid: 'کارەبای نیشتمانی' },
+    standby: 'ئامادەباش',
     status: {
       producing: 'بەرهەم دەهێنن',
       dark: 'خۆر نییە',

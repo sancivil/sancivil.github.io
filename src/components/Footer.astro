@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { contact, nav, phones, productNav } from '../data/site.ts';
-import { address, hoursText, milestones } from '../content/index.ts';
+import { address, hoursText } from '../content/index.ts';
 import { common } from '../i18n/common.ts';
 import { locales, localeMeta, localeFromPath, localizePath, stripLocale } from '../i18n/config.ts';
 
@@ -17,8 +17,6 @@ const t = common[locale];
 const office = address(locale);
 const href = (p: string) => localizePath(p, locale);
 const year = new Date().getFullYear();
-/** The claim is about installing, so it counts from the first solar projects (History), not from the founding. */
-const installingSince = milestones.find((m) => m.key === 'projects')?.year ?? null;
 ---
 
 <footer class="site-footer theme-dark">
@@ -26,7 +24,7 @@ const installingSince = milestones.find((m) => m.key === 'projects')?.year ?? nu
     <div class="site-footer__top">
       <div class="site-footer__intro">
         <p class="eyebrow eyebrow--dot">{t.footer.eyebrow}</p>
-        <p class="h3 site-footer__claim">{t.footer.claim(installingSince)}</p>
+        <p class="h3 site-footer__claim">{t.footer.claim(contact.founded)}</p>
         <a class="btn btn--sun" href={href('/designer/')}>{t.footer.openDesigner}</a>
       </div>
 

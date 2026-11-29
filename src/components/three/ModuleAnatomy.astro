@@ -50,7 +50,7 @@ const certs = facts.series === 'other' ? [] : ['IEC 61215', 'IEC 61730', `${t.pi
               layers.map((_, i) => (
                 <g data-line={i}>
                   <path pathLength="1" />
-                  <circle r="2.5" />
+                  <circle r="3" />
                 </g>
               ))
             }
@@ -170,7 +170,7 @@ const certs = facts.series === 'other' ? [] : ['IEC 61215', 'IEC 61730', `${t.pi
   }
   .anatomy__callouts path {
     fill: none;
-    stroke: rgb(255 255 255 / 0.34);
+    stroke: rgb(255 255 255 / 0.6);
     stroke-width: 1;
     stroke-dasharray: 1;
     stroke-dashoffset: var(--draw, 1);
@@ -181,7 +181,7 @@ const certs = facts.series === 'other' ? [] : ['IEC 61215', 'IEC 61730', `${t.pi
     transition: fill var(--dur-2) var(--ease);
   }
   .anatomy__callouts g.is-active path {
-    stroke: rgb(255 255 255 / 0.8);
+    stroke: var(--paper);
   }
   .anatomy__callouts g.is-active circle {
     fill: var(--sun);
@@ -193,9 +193,9 @@ const certs = facts.series === 'other' ? [] : ['IEC 61215', 'IEC 61730', `${t.pi
     display: flex;
     align-items: baseline;
     gap: var(--s-2);
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.2;
-    color: var(--muted-inv);
+    color: rgb(255 255 255 / 0.74);
     white-space: nowrap;
     opacity: 0;
     transition: color var(--dur-2) var(--ease);
@@ -204,7 +204,7 @@ const certs = facts.series === 'other' ? [] : ['IEC 61215', 'IEC 61730', `${t.pi
     flex-direction: row-reverse;
   }
   .anatomy__tag-index {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.04em;
     transition: color var(--dur-2) var(--ease);
   }

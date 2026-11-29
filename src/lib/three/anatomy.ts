@@ -51,6 +51,7 @@ export async function mountAnatomy(stage: HTMLElement, spec: ModuleSpec) {
   let height = 1;
   let reserve = 0;
   let top = 0;
+  let named = true;
   let tagWidths: number[] = [];
 
   const pose = (p: number) => {
@@ -74,7 +75,8 @@ export async function mountAnatomy(stage: HTMLElement, spec: ModuleSpec) {
 
   const drawCallouts = (s: ReturnType<typeof anatomyAt>) => {
     if (!callouts) return;
-    const gap = reserve > 60 ? 30 : 26;
+    // Air between labels, as much as the stage's height allows.
+    const gap = Math.min(named ? 46 : 36, (height - 20 - top) / Math.max(1, tags.length - 1));
     const anchors = tags.map((_, i) => project(pv.anchor(i, s.layers, side)));
     const ys = anchors.map((a) => a.y);
     for (let i = 0; i < ys.length; i++) ys[i] = Math.max(ys[i], i ? ys[i - 1] + gap : top);
@@ -92,7 +94,7 @@ export async function mountAnatomy(stage: HTMLElement, spec: ModuleSpec) {
       g.style.opacity = k > 0.01 ? '1' : '0';
       g.style.setProperty('--draw', String(1 - k));
       g.classList.toggle('is-active', i === s.active);
-      const x = side > 0 ? end + 8 : end - 8 - tagWidths[i];
+      const x = side > 0 ? end + 12 : end - 12 - tagWidths[i];
       tag.style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
       tag.style.opacity = String(clamp01((k - 0.55) / 0.45));
       tag.classList.toggle('is-active', i === s.active);
@@ -137,10 +139,17 @@ export async function mountAnatomy(stage: HTMLElement, spec: ModuleSpec) {
     width = w;
     height = h;
     renderer.setSize(w, h, false);
-    const named = w >= 560;
-    callouts?.classList.toggle('is-compact', !named);
-    reserve = callouts ? (named ? Math.min(230, w * 0.3) : 46) : 0;
+    // The label column: the widest label, the line's run-in (18px) and a 24px margin. Names show beside the
+    // numbers only when that column fits in 40% of the stage; narrower stages get numbers only.
+    const column = () => Math.max(0, ...tagWidths) + 42;
+    callouts?.classList.remove('is-compact');
     tagWidths = tags.map((t) => t.offsetWidth);
+    named = column() <= w * 0.4;
+    if (!named) {
+      callouts?.classList.add('is-compact');
+      tagWidths = tags.map((t) => t.offsetWidth);
+    }
+    reserve = callouts ? column() : 0;
     const header = parseFloat(getComputedStyle(stage).getPropertyValue('--header-h')) || 72;
     top = Math.min(h * 0.3, header + 20);
     camera.aspect = w / h;
