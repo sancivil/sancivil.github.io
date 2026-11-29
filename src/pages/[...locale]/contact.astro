@@ -6,12 +6,14 @@ import ContactMethods from '../../components/company/ContactMethods.astro';
 import EnquiryForm from '../../components/company/EnquiryForm.astro';
 import { localeFromParam, localeParams } from '../../i18n/config.ts';
 import { company } from '../../i18n/company.ts';
+import { contact, pin } from '../../data/site.ts';
 
 export const getStaticPaths = () => localeParams();
 
 const locale = localeFromParam(Astro.params.locale);
 const t = company[locale].contactPage;
 const office = address(locale);
+const maps = company[locale].methods.maps;
 ---
 
 <Base title={t.meta.title} description={t.meta.description(office.street, office.city, hoursText(locale, 'sentence'))}>
@@ -29,6 +31,36 @@ const office = address(locale);
       <EnquiryForm locale={locale} />
     </div>
   </section>
+
+  {
+    /* The office on the map, from the exact pin in the owner's map link; the map loads only when it scrolls near. */
+    pin && (
+      <section id="visit" class="visit theme-paper section" aria-labelledby="visit-title">
+        <div class="container visit__grid">
+          <div class="visit__head">
+            <p class="eyebrow">{t.visit.eyebrow}</p>
+            <h2 id="visit-title" class="h2">{t.visit.title}</h2>
+            <address class="visit__address">
+              {office.street}<br />{office.place}
+            </address>
+            <div class="visit__actions">
+              <a class="btn btn--sun" href={pin.directionsHref} target="_blank" rel="noopener">{t.visit.directions}</a>
+              {contact.mapsHref && <a class="link-arrow visit__maps" href={contact.mapsHref} target="_blank" rel="noopener">{maps}</a>}
+            </div>
+          </div>
+          <div class="visit__map">
+            <iframe
+              src={pin.embedSrc(locale)}
+              title={t.visit.mapTitle}
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    )
+  }
 </Base>
 
 <style>
@@ -54,9 +86,66 @@ const office = address(locale);
     color: var(--muted);
   }
 
+  .visit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-7) clamp(var(--s-7), 7vw, var(--s-11));
+    align-items: center;
+  }
+  .visit__head {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  .visit__address {
+    font-style: normal;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-6);
+    padding-block-start: var(--s-2);
+  }
+  .visit__maps {
+    min-height: 44px;
+  }
+  .visit__map {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-c);
+    border-radius: var(--r-2);
+    background: var(--surface-2);
+  }
+  /* The brand's yellow along the top edge, as on the ERP's papers. */
+  .visit__map::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    z-index: 1;
+    height: 4px;
+    background: var(--sun);
+    pointer-events: none;
+  }
+  .visit__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
   @media (max-width: 900px) {
-    .enquiry__grid {
+    .enquiry__grid,
+    .visit__grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .visit__map {
+      aspect-ratio: 4 / 3;
     }
   }
 </style>

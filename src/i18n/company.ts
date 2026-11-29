@@ -137,6 +137,12 @@ const en = {
     eyebrow: 'Contact',
     title: 'Tell us what you want to power.',
     lead: 'Call, send a WhatsApp message or visit our office in Sulaymaniyah.',
+    visit: {
+      eyebrow: 'Visit us',
+      title: 'Our office in Sulaymaniyah',
+      directions: 'Get directions',
+      mapTitle: 'Map: the Faraday office in Sulaymaniyah',
+    },
     form: {
       eyebrow: 'Enquiry',
       title: 'Send an enquiry',
@@ -318,6 +324,12 @@ const ar: CompanyStrings = {
     eyebrow: 'تواصل معنا',
     title: 'ماذا تريد أن تشغّل بالطاقة الشمسية؟',
     lead: 'اتصل بنا أو راسلنا على واتساب، أو زرنا في مكتبنا بالسليمانية.',
+    visit: {
+      eyebrow: 'زورونا',
+      title: 'مكتبنا في السليمانية',
+      directions: 'الاتجاهات إلى مكتبنا',
+      mapTitle: 'خريطة: مكتب Faraday في السليمانية',
+    },
     form: {
       eyebrow: 'استفسار',
       title: 'أرسل لنا استفسارك',
@@ -497,6 +509,12 @@ const ckb: CompanyStrings = {
     eyebrow: 'پەیوەندی',
     title: 'دەتەوێت چی بە وزەی خۆر کار پێ بکەیت؟',
     lead: 'تەلەفۆنمان بۆ بکە، لە واتسئاپ نامەمان بۆ بنێرە، یان سەردانی نووسینگەکەمان لە سلێمانی بکە.',
+    visit: {
+      eyebrow: 'سەردانمان بکە',
+      title: 'نووسینگەکەمان لە سلێمانی',
+      directions: 'ڕێگای گەیشتن بە نووسینگە',
+      mapTitle: 'نەخشە: نووسینگەی Faraday لە سلێمانی',
+    },
     form: {
       eyebrow: 'پرسیار',
       title: 'پرسیارەکەت بنێرە',

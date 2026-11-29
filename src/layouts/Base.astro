@@ -10,7 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HelpButton from '../components/HelpButton.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
-import { contact, phones } from '../data/site.ts';
+import { contact, phones, pin } from '../data/site.ts';
 import iraq from '../data/iraq-solar.json';
 import { openingHoursSchema, organization as org, socials } from '../content/index.ts';
 import { common, langHint } from '../i18n/common.ts';
@@ -107,6 +107,7 @@ const organization = {
     ...org.areaServed.flatMap((id) => iraq.cities.filter((c) => c.id === id).map((c) => ({ '@type': 'City', name: c.name }))),
   ],
   ...(contact.mapsHref && { hasMap: contact.mapsHref }),
+  ...(pin && { geo: { '@type': 'GeoCoordinates', latitude: pin.lat, longitude: pin.lng } }),
   contactPoint: contactPoints.length === 1 ? contactPoints[0] : contactPoints,
   logo: new URL('/brand/icon-512.png', Astro.site).toString(),
   image: new URL('/brand/og-default.png', Astro.site).toString(),
