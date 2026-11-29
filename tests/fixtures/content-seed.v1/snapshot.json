@@ -2903,7 +2903,7 @@
   },
   "company": {
     "address": {
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46001%20Qasimlu%20Street%2C%20Sulaymaniyah%2C%20Iraq",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Faraday%20Company%2C%20Qasmlu%20Street%2C%20Sulaymaniyah%2C%20Iraq",
       "postalCode": "46001",
       "text": {
         "ar": {
@@ -2998,7 +2998,7 @@
       }
     ]
   },
-  "contentHash": "5a15323ad3f15004360ac1a6382b2c3c2926da1bd562362e2496c1a38e05bf7b",
+  "contentHash": "e13809fff0e89d86130dfb5af242c495032bcb8d01a494bd37039385ca0417e9",
   "history": {
     "milestones": [
       {
