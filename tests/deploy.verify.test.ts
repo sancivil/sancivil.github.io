@@ -188,3 +188,18 @@ test('the hosting keeps its own paths and the mail names: no redirect for /.well
     assert.ok(!site.test(host), `${host} is left alone`);
   }
 });
+
+test("no PHP runs under the site's names (the old WordPress files answer 410), and only there", () => {
+  const lines = TEMPLATE.split('\n').map((line) => line.trim());
+  const guard = lines.findIndex((line) => line.startsWith(String.raw`RewriteCond %{HTTP_HOST} !^(www\.)?faradayiq`));
+  const php = lines.findIndex((line) => line.startsWith('RewriteRule') && line.includes('php') && line.endsWith('[G,L]') && !line.includes('wp-('));
+  assert.ok(php > guard && guard >= 0, 'after the guard: mail., webmail., autodiscover. never reach it');
+  // The rule's pattern, as mod_rewrite matches it against the path without its leading slash
+  const pattern = new RegExp(lines[php].split(' ')[1]);
+  for (const path of ['index.php', 'xmlrpc.php', 'wp-cron.php', 'wp-config.php', 'index.php/2019/05/post', 'wp-content/plugins/a/b.php', 'x.php5', 'x.phtml', 'x.phar']) {
+    assert.ok(pattern.test(path), `${path} is refused`);
+  }
+  for (const path of ['', 'about/', 'llms.txt', 'sitemap-index.xml', '_astro/Base.a1b2c3d4.js', 'data/site-reference.v1.json', 'products/php-panel/']) {
+    assert.ok(!pattern.test(path), `${path} is served`);
+  }
+});

@@ -38,6 +38,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^(blog|category/.*|author/.*|richard-swanson|who-was-michael-faraday|20[0-9]{2}/.*)/?$ / [L,R=301]
   RewriteRule ^(sitemap|sitemap_index|wp-sitemap)\.xml$ /sitemap-index.xml [L,R=301]
   RewriteRule ^wp-(admin|login\.php|content|includes)(/.*)?$ - [G,L]
+  # The site is static: no PHP runs under its two names. The old WordPress files stay on disk, unreached (410 Gone,
+  # also with a path after them: index.php/x). Mail and the hosting's other names stopped at the guard above.
+  RewriteRule \.(php[0-9]?|phtml|phar)(/|$) - [G,L]
 
   # Add the trailing slash to directory-style URLs (/about -> /about/)
   RewriteCond %{REQUEST_FILENAME} !-f
