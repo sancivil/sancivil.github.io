@@ -61,7 +61,7 @@ const en = {
   },
   about: {
     meta: {
-      title: 'About',
+      title: 'About Faraday · Exclusive Peimar agent in Iraq',
       description:
         'Faraday Co. is the exclusive agent of Peimar in Iraq. From Sulaymaniyah we supply Peimar modules, inverters and storage and install complete solar systems.',
     },
@@ -117,7 +117,7 @@ const en = {
   },
   projectsPage: {
     meta: {
-      title: 'Projects',
+      title: 'Solar projects in Iraq by Faraday',
     },
     eyebrow: 'Projects',
     title: (min: number, max: number) => `Some of the systems we installed, from ${min} to ${max} kWp.`,
@@ -130,7 +130,7 @@ const en = {
   },
   contactPage: {
     meta: {
-      title: 'Contact',
+      title: 'Contact Faraday · Solar company in Sulaymaniyah, Iraq',
       description: (street: string, city: string, hours: string) =>
         `Call, message on WhatsApp or visit Faraday on ${street}, ${city}.${hours && ` ${hours}.`}`,
     },
@@ -248,7 +248,7 @@ const ar: CompanyStrings = {
   },
   about: {
     meta: {
-      title: 'من نحن',
+      title: 'عن Faraday · الوكيل الحصري لـ\u00a0Peimar في العراق',
       description:
         'شركة Faraday الوكيل الحصري لـ\u00a0Peimar في العراق، ومقرها السليمانية. نجهّز ألواح Peimar الشمسية وإنفرتراتها وبطارياتها، ونصمّم المنظومة ونركّبها.',
     },
@@ -304,7 +304,7 @@ const ar: CompanyStrings = {
   },
   projectsPage: {
     meta: {
-      title: 'مشاريعنا',
+      title: 'مشاريع Faraday للطاقة الشمسية في العراق',
     },
     eyebrow: 'مشاريعنا',
     title: (min: number, max: number) => `بعض المنظومات التي ركّبناها، من ${min} إلى ${ltr(`${max} kWp`)}.`,
@@ -317,7 +317,7 @@ const ar: CompanyStrings = {
   },
   contactPage: {
     meta: {
-      title: 'اتصل بنا',
+      title: 'اتصل بـ\u00a0Faraday · شركة طاقة شمسية في السليمانية، العراق',
       description: (street: string, city: string, hours: string) =>
         `اتصل بنا أو راسلنا على واتساب، أو زر مكتب Faraday في ${street} ب${city}.${hours && ` الدوام ${hours}.`}`,
     },
@@ -433,7 +433,7 @@ const ckb: CompanyStrings = {
   },
   about: {
     meta: {
-      title: 'دەربارەی ئێمە',
+      title: 'دەربارەی Faraday · بریکاری تایبەتی Peimar لە عێراق',
       description:
         'Faraday بریکاری تایبەتی Peimar ە لە عێراق و بنکەکەی لە سلێمانییە. پانێڵی خۆر، ئینڤێرتەر و پاتریی Peimar دابین دەکەین، سیستەمەکە دیزاین دەکەین و دایدەمەزرێنین.',
     },
@@ -489,7 +489,7 @@ const ckb: CompanyStrings = {
   },
   projectsPage: {
     meta: {
-      title: 'پڕۆژەکان',
+      title: 'پڕۆژەکانی وزەی خۆری Faraday لە عێراق',
     },
     eyebrow: 'پڕۆژەکان',
     title: (min: number, max: number) => `هەندێک لەو سیستەمانەی دامانمەزراندوون، لە ${min} تا ${ltr(`${max} kWp`)}.`,
@@ -502,7 +502,7 @@ const ckb: CompanyStrings = {
   },
   contactPage: {
     meta: {
-      title: 'پەیوەندی',
+      title: 'پەیوەندی بە Faraday · کۆمپانیای وزەی خۆر لە سلێمانی',
       description: (street: string, city: string, hours: string) =>
         `تەلەفۆنمان بۆ بکە، لە واتسئاپ نامە بنێرە یان سەردانی نووسینگەی Faraday بکە لە ${street} لە ${city}.${hours && ` دەوام ${hours}.`}`,
     },

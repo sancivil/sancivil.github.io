@@ -48,7 +48,7 @@ export function webPage(page: {
   locale: Locale;
   breadcrumb?: JsonLdNode;
   about?: JsonLdNode;
-  type?: 'WebPage' | 'CollectionPage';
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
 }): JsonLdNode {
   return {
     '@context': CONTEXT,

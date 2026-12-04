@@ -7,6 +7,9 @@ import { projectList, projectSpan } from '../../../components/company/facts.ts';
 import { projectsPage } from '../../../content/index.ts';
 import { localeFromParam, localeParams, localizePath } from '../../../i18n/config.ts';
 import { company } from '../../../i18n/company.ts';
+import { common } from '../../../i18n/common.ts';
+import JsonLd from '../../../components/seo/JsonLd.astro';
+import { absolute, breadcrumbList, webPage } from '../../../lib/seo/schema.ts';
 
 export const getStaticPaths = () => localeParams();
 
@@ -14,9 +17,15 @@ const locale = localeFromParam(Astro.params.locale);
 const c = company[locale];
 const t = c.projectsPage;
 const page = projectsPage(locale);
+const url = absolute(localizePath('/projects/', locale));
+const crumbs = breadcrumbList([
+  { name: 'Faraday', url: absolute(localizePath('/', locale)) },
+  { name: common[locale].nav.projects, url },
+]);
 ---
 
 <Base title={t.meta.title} description={page.metaDescription}>
+  <JsonLd slot="head" data={[webPage({ url, name: t.meta.title, description: page.metaDescription, locale, breadcrumb: crumbs, type: 'CollectionPage' }), crumbs]} />
   <PageHead eyebrow={t.eyebrow} title={projectSpan ? t.title(projectSpan.min, projectSpan.max) : t.meta.title} lead={page.lead} />
 
   <section class="plist theme-light section" aria-label={t.listLabel}>

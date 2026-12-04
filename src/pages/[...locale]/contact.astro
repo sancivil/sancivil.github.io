@@ -4,8 +4,11 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/company/PageHead.astro';
 import ContactMethods from '../../components/company/ContactMethods.astro';
 import EnquiryForm from '../../components/company/EnquiryForm.astro';
-import { localeFromParam, localeParams } from '../../i18n/config.ts';
+import { localeFromParam, localeParams, localizePath } from '../../i18n/config.ts';
 import { company } from '../../i18n/company.ts';
+import { common } from '../../i18n/common.ts';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { absolute, breadcrumbList, webPage } from '../../lib/seo/schema.ts';
 import { contact, pin } from '../../data/site.ts';
 
 export const getStaticPaths = () => localeParams();
@@ -14,9 +17,16 @@ const locale = localeFromParam(Astro.params.locale);
 const t = company[locale].contactPage;
 const office = address(locale);
 const maps = company[locale].methods.maps;
+const description = t.meta.description(office.street, office.city, hoursText(locale, 'sentence'));
+const url = absolute(localizePath('/contact/', locale));
+const crumbs = breadcrumbList([
+  { name: 'Faraday', url: absolute(localizePath('/', locale)) },
+  { name: common[locale].nav.contact, url },
+]);
 ---
 
-<Base title={t.meta.title} description={t.meta.description(office.street, office.city, hoursText(locale, 'sentence'))}>
+<Base title={t.meta.title} description={description}>
+  <JsonLd slot="head" data={[webPage({ url, name: t.meta.title, description, locale, breadcrumb: crumbs, type: 'ContactPage' }), crumbs]} />
   <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
     <ContactMethods locale={locale} note />
   </PageHead>
